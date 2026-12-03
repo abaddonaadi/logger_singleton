@@ -7,6 +7,7 @@ This file declares the class and its public interface
 
 #include <string>
 #include <fstream>
+#include <mutex>
 
 enum class LogLevel{
     DEBUG,
@@ -21,6 +22,8 @@ class Logger
     private:
         LogLevel minimumLevel;    //Setting the minimum loglevel to be printed
         std::ofstream logFile;  //File stream object for output
+
+        std::mutex loggerMutex; //A mutex to prevent data race
 
         Logger(LogLevel level = LogLevel::DEBUG); //Private Constructor
 

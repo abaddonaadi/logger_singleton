@@ -90,6 +90,7 @@ You can modify the minimum level once the object is created.
 */
 void Logger::setLogLevel(LogLevel level)
 {
+    std::lock_guard<std::mutex> lock(loggerMutex);
     minimumLevel = level;
 }
 
@@ -101,6 +102,7 @@ void Logger::log(
     LogLevel level,
     const std::string& message)
 {
+    std::lock_guard<std::mutex> lock(loggerMutex);
     std::ostringstream output;
     if(level < minimumLevel)
     {
